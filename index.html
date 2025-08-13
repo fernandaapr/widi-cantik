@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surat untuk Sayang</title>
+  <style>
+    :root {
+      --bg1: #ffdef0;
+      --bg2: #ffa6c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: #333;
+      display: flex; justify-content: center; align-items:center;
+      height:100vh; overflow:hidden;
+    }
+    .container {
+      text-align: center;
+      width: 90%; max-width: 600px;
+    }
+    .btn {
+      background-color: #ff5a8e;
+      color: white; border: none;
+      padding: 15px 30px; font-size: 18px;
+      border-radius: 30px; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform .1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .surat {
+      display: none;
+      background: white; padding: 20px;
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      text-align: left; line-height: 1.6;
+      font-size: 16px;
+      position: relative;
+    }
+    .flower {
+      position: absolute;
+      top: -30px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="btn" onclick="bukaSurat()"> Buka Surat </button>
+    <div class="surat" id="surat">
+      <p>
+      halloo sayangg aku mau cerita dikit boleh ya hehe...<br><br>
+      aku suka semua tentang kamu, aku suka banget kalo kamu marahin aku, aku suka kalo kamu ingetin aku apapun itu, maafin aku kalo suka buat masalah, maaf gara gara aku jadi sering berantem, tapi masalah apapun yang terjadi jangan pernah berfikir buat pergi yaa? aku tau ko aku salah, aku ga bisa ngertiin kamu, aku selalu berlebihan selalu ovt sama kamu, karena aku ga pernah sesayaang ini sama orang. aku minta maaf blom bisa nepatin omongan aku sendiri tapi aku masih mau belajar banyak, pokoknya aku minta maaf lagi dan lagi sama kamu. Kalo kamu lagi ada masalah cerita sama akuyaa ? jangan pernah ngerasa kalo kamu sendirian karna ada aku disini, aku bakal bantu sebisa aku.<br><br>
+      ohiya, aku baru sadar ternyata kalo aku bersyukur bisa sama kamu itu ternyata bikin aku makin seneng banget rasanya coba kamu rasain deh...<br><br>
+      kamu ga perlu nanya lagi kalo aku sayang atau ngga sama kamu karna kamu udah pasti tau jawabannyaaaa, makasi udah selalu buat aku seneng dengan perhatian perhatian kecil yang kamu kasih, aku bener bener beruntung banget bisa sama kamu, ohiya aku harap kamu juga ngerasain hal yang sama yaaa, makaasii sayangg......💌
+      </p>
+    </div>
+  </div>
+
+  <audio id="bgmusic" src="music.mp3" loop></audio>
+
+  <script>
+    function bukaSurat() {
+      document.querySelector('.btn').style.display = 'none';
+      const suratEl = document.getElementById('surat');
+      suratEl.style.display = 'block';
+      document.getElementById('bgmusic').play().catch(() => {});
+      
+      for (let i = 0; i < 15; i++) {
+        const fl = document.createElement('div');
+        fl.className = 'flower';
+        fl.textContent = '🌸';
+        fl.style.left = `${Math.random() * 100}vw`;
+        fl.style.animationDuration = `${Math.random() * 3 + 2}s`;
+        document.body.appendChild(fl);
+        setTimeout(() => fl.remove(), 6000);
+      }
+    }
+  </script>
+</body>
+</html>
